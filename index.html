@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaybackCalc — Know your listening time, saved.</title>
+  <meta name="description" content="PlaybackCalc instantly calculates your new playback time and time saved when you adjust speed — perfect for fast, efficient audiobook and podcast listening." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --ink: #1c2333;
+      --ink-soft: #5b6478;
+      --accent: #ff7a59;
+      --accent-deep: #f45d3a;
+      --accent-soft: #ffe9e2;
+      --green: #2fbf8f;
+      --green-soft: #e4f8f0;
+      --radius: 20px;
+      --shadow: 0 10px 40px rgba(28, 35, 51, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 247, 251, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28, 35, 51, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+
+    .nav-links a.nav-link {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.2s;
+    }
+    .nav-links a.nav-link:hover { color: var(--ink); }
+
+    @media (max-width: 640px) {
+      .nav-links a.nav-link { display: none; }
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-appstore {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 26px;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(28, 35, 51, 0.22);
+    }
+    .btn-appstore:hover { box-shadow: 0 10px 30px rgba(28, 35, 51, 0.3); transform: translateY(-1px); }
+    .btn-appstore svg { width: 20px; height: 20px; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 13px 24px;
+      font-size: 14.5px;
+      border: 1.5px solid rgba(28, 35, 51, 0.12);
+    }
+    .btn-outline:hover { border-color: rgba(28, 35, 51, 0.28); }
+
+    .btn-ghost {
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:hover { color: var(--ink); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 110px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -220px;
+      right: -180px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(255, 122, 89, 0.14), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+    h1 .highlight {
+      background: linear-gradient(120deg, var(--accent), var(--accent-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 17.5px;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 34px;
+    }
+
+    .hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .hero-note {
+      margin-top: 26px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Phone mockup */
+    .phone-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: min(300px, 78vw);
+      border-radius: 42px;
+      border: 10px solid var(--ink);
+      box-shadow: var(--shadow), 0 30px 60px rgba(28, 35, 51, 0.15);
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone img { display: block; width: 100%; height: auto; }
+
+    .float-card {
+      position: absolute;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+    }
+    .float-card .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green);
+    }
+    .float-card small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 12px; }
+
+    .float-card-1 { top: 12%; left: -4%; animation: float 6s ease-in-out infinite; }
+    .float-card-2 { bottom: 14%; right: -4%; animation: float 7s ease-in-out infinite reverse; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+      .hero-ctas, .hero-note { justify-content: center; }
+      .phone-wrap { margin-top: 20px; }
+      .float-card { display: none; }
+    }
+
+    /* ---------- Features / How it works ---------- */
+    .section { padding: 100px 0; }
+
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 60px; }
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+    .section-head p { color: var(--ink-soft); font-size: 16.5px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(28, 35, 51, 0.05);
+      transition: transform 0.2s ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .icon-orange { background: var(--accent-soft); }
+    .icon-green  { background: var(--green-soft); }
+    .icon-blue   { background: #e8f0ff; }
+
+    .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .feature-card p { font-size: 14.5px; color: var(--ink-soft); }
+
+    /* Example calculator strip */
+    .example {
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      border: 1px solid rgba(28, 35, 51, 0.05);
+    }
+
+    .example h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .example p { color: var(--ink-soft); font-size: 15px; margin-bottom: 22px; }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(28,35,51,0.12);
+      font-size: 15px;
+    }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .label { color: var(--ink-soft); }
+    .calc-row .value { font-weight: 700; }
+    .calc-row .value.saved { color: var(--green); font-size: 17px; }
+
+    .video-card {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #000;
+    }
+    .video-card video { display: block; width: 100%; height: auto; }
+
+    @media (max-width: 860px) {
+      .feature-grid { grid-template-columns: 1fr; }
+      .example { grid-template-columns: 1fr; padding: 32px 24px; }
+      .section { padding: 70px 0; }
+    }
+
+    /* ---------- Audience / CTA ---------- */
+    .audience {
+      background: linear-gradient(160deg, #fff7f4 0%, #ffe9e2 55%, #ffd9cd 100%);
+      border-radius: 36px;
+      margin: 0 24px 100px;
+      padding: 70px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .audience::before {
+      content: '';
+      position: absolute;
+      top: -140px; left: 50%;
+      transform: translateX(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.7), transparent 65%);
+      pointer-events: none;
+    }
+
+    .audience h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .audience p {
+      color: var(--ink-soft);
+      max-width: 620px;
+      margin: 0 auto 20px;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 30px 0 40px;
+      position: relative;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid rgba(28, 35, 51, 0.08);
+      border-radius: 100px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(28,35,51,0.05);
+    }
+
+    .audience .hero-ctas { justify-content: center; position: relative; }
+
+    @media (max-width: 640px) {
+      .audience { margin: 0 12px 70px; padding: 48px 22px; }
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid rgba(28, 35, 51, 0.07);
+      padding: 36px 0 48px;
+      text-align: center;
+    }
+    footer .logo { justify-content: center; margin-bottom: 14px; }
+    footer p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    footer a.mail { color: var(--accent-deep); font-weight: 600; }
+    footer a.mail:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">▶</span>
+        PlaybackCalc
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#example">Example</a>
+        <a class="btn btn-appstore" href="https://apps.apple.com/us/app/playbackcalc/id6747052055" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          Download
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ SECTION 1: HERO ============ -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">⏩ Audiobook &amp; podcast time calculator</span>
+        <h1>Finish your audio<br /><span class="highlight">faster.</span> Know exactly how much time you save.</h1>
+        <p class="lead">
+          Read a lot of audiobooks? PlaybackCalc instantly calculates your new playback
+          time and time saved when you adjust the speed — perfect for fast, efficient
+          listening on the go.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-appstore" href="https://apps.apple.com/us/app/playbackcalc/id6747052055" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            Download on the App Store
+          </a>
+          <a class="btn btn-outline" href="mailto:playbackcalc@gmail.com?subject=PlaybackCalc%20Feedback">Send feedback</a>
+        </div>
+        <div class="hero-note">
+          ✦ Free · Instant results · Works offline
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <img src="assets/IMG_1895.jpg" alt="PlaybackCalc app screenshot" />
+        </div>
+        <div class="float-card float-card-1">
+          <span class="dot"></span>
+          <div>2h saved today<small>at 1.5× speed</small></div>
+        </div>
+        <div class="float-card float-card-2">
+          <div>12h book → 8h<small>4 hours back in your day</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SECTION 2: FEATURES / HOW IT WORKS ============ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Make the most of your listening time</h2>
+        <p>
+          Whether it's a 12-hour audiobook, a 45-minute podcast, or a lengthy lecture,
+          changing playback speed can drastically cut down the time it takes to finish.
+          PlaybackCalc shows you exactly what that means — in minutes and hours saved.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-orange">⚡</div>
+          <h3>Instant calculation</h3>
+          <p>Enter any audio length and speed — get your new finish time and total time saved in a tap.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-green">⏱️</div>
+          <h3>Time saved, visualized</h3>
+          <p>See the difference clearly: how much faster you'll finish and how many hours you get back.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">🎧</div>
+          <h3>Built for audio lovers</h3>
+          <p>Perfect for students speeding through lectures, professionals on training sessions, and bookworms flying through their list.</p>
+        </div>
+      </div>
+
+      <div class="example" id="example">
+        <div>
+          <h3>A real example</h3>
+          <p>A 12-hour audiobook at 1.5× speed finishes in just 8 hours — that's a quarter of your day back.</p>
+          <div class="calc-row"><span class="label">Original length</span><span class="value">12h 0m</span></div>
+          <div class="calc-row"><span class="label">Playback speed</span><span class="value">1.5×</span></div>
+          <div class="calc-row"><span class="label">New finish time</span><span class="value">8h 0m</span></div>
+          <div class="calc-row"><span class="label">Time saved</span><span class="value saved">4h 0m 🎉</span></div>
+        </div>
+        <div class="video-card">
+          <video src="assets/preview.mp4" autoplay muted loop playsinline controls></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3: WHO IT'S FOR / CTA ============ -->
+  <section>
+    <div class="container">
+      <div class="audience">
+        <h2>Who is PlaybackCalc for?</h2>
+        <p>
+          Audiobook lovers, podcast enthusiasts, students, and anyone who enjoys consuming
+          audio content on the go. If you listen at anything other than 1×, this app helps
+          you understand exactly what you're gaining.
+        </p>
+        <div class="chips">
+          <span class="chip">📚 Audiobook readers</span>
+          <span class="chip">🎙️ Podcast fans</span>
+          <span class="chip">🎓 Students</span>
+          <span class="chip">💼 Professionals</span>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-appstore" href="https://apps.apple.com/us/app/playbackcalc/id6747052055" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            Download on the App Store
+          </a>
+          <a class="btn btn-outline" href="mailto:playbackcalc@gmail.com?subject=PlaybackCalc%20Feedback" style="background:#fff;">Send feedback</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <a class="logo" href="#">
+        <span class="logo-mark">▶</span>
+        PlaybackCalc
+      </a>
+      <p>© 2026 PlaybackCalc. All rights reserved.</p>
+      <p>Questions or feedback? <a class="mail" href="mailto:playbackcalc@gmail.com">playbackcalc@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
