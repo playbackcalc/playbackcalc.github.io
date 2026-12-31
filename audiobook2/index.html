@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Narrate an Audiobook: Lessons From Someone's Mistakes | PlaybackCalc</title>
+  <meta name="description" content="Self-narrating an audiobook? Test your gear first, fix your room, mark your mistakes, and prep your script like a screenplay." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fb; --surface: #ffffff; --ink: #1c2333; --ink-soft: #5b6478;
+      --accent: #ff7a59; --accent-deep: #f45d3a; --accent-soft: #ffe9e2;
+      --green: #2fbf8f; --green-soft: #e4f8f0;
+      --radius: 20px; --shadow: 0 10px 40px rgba(28, 35, 51, 0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(246,247,251,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(28,35,51,0.06); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
+    .logo-img { height: 34px; width: auto; border-radius: 8px; }
+    .nav-back { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+    .nav-back:hover { color: var(--ink); }
+    .article { max-width: 740px; margin: 0 auto; padding: 56px 24px 30px; }
+    .crumb { font-size: 13px; font-weight: 600; color: var(--accent-deep); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
+    .article h1 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.15; margin-bottom: 14px; }
+    .article .meta { font-size: 14px; color: var(--ink-soft); margin-bottom: 34px; }
+    .article h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; margin: 40px 0 14px; }
+    .article h3 { font-size: 18px; font-weight: 700; margin: 26px 0 10px; }
+    .article p { font-size: 16.5px; color: var(--ink); margin-bottom: 16px; }
+    .article ul, .article ol { margin: 0 0 18px 22px; }
+    .article li { font-size: 16px; margin-bottom: 8px; }
+    .article li::marker { color: var(--accent); }
+    .article strong { font-weight: 700; }
+    .article em { font-style: italic; }
+    .cta-box { background: linear-gradient(135deg, var(--accent-soft), #fff); border: 1px solid rgba(255,122,89,0.25); border-radius: var(--radius); padding: 30px 32px; margin: 44px 0 10px; text-align: center; }
+    .cta-box h3 { margin: 0 0 8px; font-size: 20px; }
+    .cta-box p { color: var(--ink-soft); font-size: 15px; margin-bottom: 20px; }
+    .btn-appstore { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; padding: 13px 24px; border-radius: 14px; box-shadow: 0 8px 24px rgba(28,35,51,0.22); transition: transform .15s, box-shadow .2s; }
+    .btn-appstore:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(28,35,51,0.3); }
+    .btn-appstore svg { width: 18px; height: 18px; }
+    footer { border-top: 1px solid rgba(28,35,51,0.07); padding: 36px 0 110px; text-align: center; }
+    footer .logo { justify-content: center; margin-bottom: 14px; }
+    footer p { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px; }
+    .more-links { max-width: 740px; margin: 0 auto; padding: 0 24px 20px; font-size: 14px; color: var(--ink-soft); }
+    .more-links a { color: var(--accent-deep); font-weight: 600; margin: 0 6px 6px 0; display: inline-block; }
+    .more-links a:hover { text-decoration: underline; }
+
+    /* Floating download button + modal */
+    .fab { position: fixed; bottom: 26px; right: 26px; width: 62px; height: 62px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff;
+      display: grid; place-items: center; cursor: pointer; z-index: 100;
+      box-shadow: 0 12px 32px rgba(244,93,58,0.45), 0 0 0 6px rgba(255,122,89,0.15);
+      transition: transform .15s ease, box-shadow .2s ease; animation: fabPulse 2.6s ease-in-out infinite; }
+    .fab:hover { transform: scale(1.08); }
+    .fab:active { transform: scale(0.95); }
+    .fab svg { width: 26px; height: 26px; }
+    @keyframes fabPulse { 0%,100% { box-shadow: 0 12px 32px rgba(244,93,58,0.45), 0 0 0 6px rgba(255,122,89,0.15); } 50% { box-shadow: 0 12px 32px rgba(244,93,58,0.5), 0 0 0 12px rgba(255,122,89,0.08); } }
+    .fab-overlay { position: fixed; inset: 0; background: rgba(28,35,51,0.5); backdrop-filter: blur(4px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .fab-overlay.open { display: flex; }
+    .fab-card { background: var(--surface); border-radius: 24px; padding: 34px 30px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.3); position: relative; animation: fabPop .25s ease; }
+    @keyframes fabPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .fab-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 24px; color: var(--ink-soft); cursor: pointer; line-height: 1; }
+    .fab-close:hover { color: var(--ink); }
+    .fab-card .logo-img { height: 44px; margin-bottom: 14px; }
+    .fab-card h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; }
+    .fab-card p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="/">
+        <img src="/assets/playbackcalclogo1.png" alt="PlaybackCalc logo" class="logo-img" />
+        PlaybackCalc
+      </a>
+      <a class="nav-back" href="/">&larr; Back to home</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <div class="crumb">For Aspiring Narrators</div>
+    <h1>How to Narrate an Audiobook (Learn From My Mistakes)</h1>
+    <div class="meta">A PlaybackCalc field guide &middot; College student edition</div>
+    <p>Fun fact: I (well, Kevin Chapman, whose mistakes I'm summarizing) once recorded an entire audiobook only to realize the software was picking up the laptop's built-in mic instead of the nice external one. It was NOT pretty. Anyway — if you're thinking about narrating your own audiobook, here's what actually matters, learned the hard way.</p>
+
+    <h2>1. Test EVERYTHING before chapter 1</h2>
+    <p>Don't wing it. Try different mic positions, distances, angles. Check the waveforms in your software — bigger is better. And here's the pro tip nobody tells you: <strong>write down or photograph your exact settings.</strong> You <em>will</em> bump the boom arm or knock a dial eventually, and you'll want to recreate that perfect setup in 10 seconds.</p>
+
+    <h2>2. Check your DAW input settings (please)</h2>
+    <p>Your recording software has input/output dropdowns, and the default is usually your laptop's built-in mic — NOT your fancy external mic. If you record anyway, you get laptop-mic quality. Set it correctly, do a test, and compare to a professional audiobook. If it doesn't sound clean, fix it BEFORE you record 10 hours of audio.</p>
+
+    <h2>3. Your "studio" is your room</h2>
+    <p>You don't need a professional booth, but your basement/closet/bedroom needs love:</p>
+    <ul>
+      <li>Turn off the HVAC — it clicks and hums mid-sentence, I promise.</li>
+      <li>Put the laptop on something soft so it doesn't creak when you move it.</li>
+      <li>Get housemates to NOT walk around — floorboard creaks find their way onto your track.</li>
+      <li>Hang blankets for sound absorption if you have echo.</li>
+      <li>Check your noise floor — you want under -60dB of background noise before you even start.</li>
+    </ul>
+
+    <h2>4. Prep the script like a screenplay</h2>
+    <p>Just because you wrote the book doesn't mean you can read it cold. Turn the text into a script: mark who's speaking and what tone/emotion they're using at the start of every paragraph. It takes time upfront but saves HOURS of re-recording wrong-voice moments.</p>
+
+    <h2>5. Mark your mistakes as you go</h2>
+    <p>You will flub lines. Don't "fix it later" — fix it NOW. Clap twice after a mistake (shows up as peaks on the waveform = easy to find), say the location into the mic, take a breath, re-record. Your future editing self will thank you.</p>
+
+    <h2>6. Practice your voices</h2>
+    <p>Distinct character voices don't just happen. Decide each character's pitch, pace, and accent BEFORE recording day. And listen through good over-ear headphones while recording — you'll hear mouth clicks and pops you never noticed.</p>
+
+    <p>Big picture: narrating your own audiobook is totally doable on a budget (one guy did it with a sub-$250 kit), but the prep work is 80% of the battle. Treat your first session like a pilot episode and expect to redo things. That's normal.</p>
+    
+    <div class="cta-box">
+      <h3>Short on time? There's an app for that.</h3>
+      <p>PlaybackCalc instantly shows your new finish time and hours saved when you speed up audiobooks and podcasts.</p>
+      <a class="btn-appstore" href="https://apps.apple.com/us/app/playbackcalc/id6747052055" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Download on the App Store</a>
+    </div>
+  </article>
+
+  <div class="more-links container">
+    <strong style="color:var(--ink)">More audiobook guides:</strong> <a href="/audiobook1/">Guide 1</a> <a href="/audiobook2/">Guide 2</a> <a href="/audiobook3/">Guide 3</a> <a href="/audiobook4/">Guide 4</a> <a href="/audiobook5/">Guide 5</a> <a href="/audiobook6/">Guide 6</a> <a href="/audiobook7/">Guide 7</a> <a href="/audiobook8/">Guide 8</a> <a href="/audiobook9/">Guide 9</a> <a href="/audiobook10/">Guide 10</a>
+  </div>
+
+  <footer>
+    <div class="container">
+      <a class="logo" href="/">
+        <img src="/assets/playbackcalclogo1.png" alt="PlaybackCalc logo" class="logo-img" />
+        PlaybackCalc
+      </a>
+      <p>&copy; 2026 PlaybackCalc. All rights reserved.</p>
+      <p><a href="mailto:playbackcalc@gmail.com?subject=PlaybackCalc%20Feedback" style="color:var(--accent-deep);font-weight:600;">Send feedback</a></p>
+    </div>
+  </footer>
+
+  <div class="fab" id="fab" role="button" aria-label="Download PlaybackCalc on iOS" title="Get PlaybackCalc">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+  </div>
+  <div class="fab-overlay" id="fabOverlay">
+    <div class="fab-card">
+      <button class="fab-close" id="fabClose" aria-label="Close">&times;</button>
+      <img src="/assets/playbackcalclogo1.png" alt="PlaybackCalc" class="logo-img" />
+      <h3>Listen faster with PlaybackCalc</h3>
+      <p>Instantly calculate your new playback time and exactly how much time you save at any speed.</p>
+      <a class="btn-appstore" href="https://apps.apple.com/us/app/playbackcalc/id6747052055" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Download on the App Store</a>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var fab = document.getElementById('fab');
+      var overlay = document.getElementById('fabOverlay');
+      var close = document.getElementById('fabClose');
+      fab.addEventListener('click', function() { overlay.classList.add('open'); });
+      close.addEventListener('click', function() { overlay.classList.remove('open'); });
+      overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.classList.remove('open'); });
+    })();
+  </script>
+
+</body>
+</html>
